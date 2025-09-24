@@ -48,61 +48,122 @@ const experienceData = [
 
 export default function Experience() {
   return (
-    <Container id="Experience" sx={{ py: 10 }}>
+    <Box
+      id="Experience"
+      sx={{
+        width: "100%",
+        minHeight: "100vh",
+        bgcolor: "linear-gradient(135deg, #232526 0%, #414345 100%)",
+        py: { xs: 6, md: 10 },
+        px: { xs: 1, sm: 2, md: 0 },
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1 }}
+        style={{ width: "100%" }}
       >
         <Typography
           variant="h3"
           align="center"
-          sx={{ fontFamily: "serif", mb: 8 }}
+          sx={{
+            fontFamily: "serif",
+            mb: 4,
+            letterSpacing: 2,
+            color: "white",
+            textShadow: "0 4px 24px #000a",
+            fontWeight: 700,
+            textTransform: "uppercase",
+          }}
         >
-          MY EXPERIENCE
+          My Experience
         </Typography>
 
-        <Grid container spacing={4}>
+        <Grid
+          container
+          spacing={{ xs: 2, sm: 3, md: 4 }}
+          justifyContent="center"
+          alignItems="stretch"
+        >
           {experienceData.map((exp, idx) => (
             <Grid item xs={12} key={idx}>
-              <Box
-                data-aos="fade-up"
-                sx={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  bgcolor: "#2c2c2c",
-                  p: 3,
-                  borderRadius: 2,
-                  boxShadow: 3,
-                }}
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: idx * 0.2 }}
+                style={{ width: "100%" }}
               >
-                <Avatar
-                  src={exp.logo}
-                  alt={exp.company}
-                  variant="rounded"
-                  sx={{ width: 64, height: 64, mr: 3 }}
-                />
-                <Box>
-                  <Typography variant="h6" fontWeight="bold">
-                    {exp.role} @ {exp.company}
-                  </Typography>
-                  <Typography variant="body2" color="gray">
-                    {exp.duration} • {exp.location}
-                  </Typography>
-                  <List dense>
-                    {exp.points.map((point, i) => (
-                      <ListItem key={i} sx={{ py: 0 }}>
-                        <ListItemText primary={point} />
-                      </ListItem>
-                    ))}
-                  </List>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    bgcolor: "rgba(44,44,44,0.85)",
+                    p: { xs: 2, sm: 3 },
+                    borderRadius: 4,
+                    boxShadow: "0 4px 32px #0004",
+                    backdropFilter: "blur(6px)",
+                    border: "1.5px solid rgba(255,255,255,0.08)",
+                    mb: 2,
+                    transition: "box-shadow 0.3s",
+                    "&:hover": {
+                      boxShadow: "0 8px 32px #0006",
+                      transform: "scale(1.02)",
+                    },
+                  }}
+                >
+                  <Avatar
+                    src={exp.logo}
+                    alt={exp.company}
+                    variant="rounded"
+                    sx={{
+                      width: 64,
+                      height: 64,
+                      mr: { xs: 2, sm: 4 },
+                      boxShadow: "0 2px 12px #0007",
+                    }}
+                  />
+                  <Box sx={{ flex: 1 }}>
+                    <Typography
+                      variant="h6"
+                      fontWeight="bold"
+                      sx={{
+                        color: "white",
+                        mb: 0.5,
+                        fontSize: { xs: 18, md: 22 },
+                      }}
+                    >
+                      {exp.role}{" "}
+                      <span style={{ color: "#00e6d8" }}>@ {exp.company}</span>
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "rgba(255,255,255,0.7)", mb: 1 }}
+                    >
+                      {exp.duration} • {exp.location}
+                    </Typography>
+                    <List dense>
+                      {exp.points.map((point, i) => (
+                        <ListItem
+                          key={i}
+                          sx={{ py: 0, color: "rgba(255,255,255,0.9)" }}
+                        >
+                          <ListItemText primary={point} />
+                        </ListItem>
+                      ))}
+                    </List>
+                  </Box>
                 </Box>
-              </Box>
+              </motion.div>
             </Grid>
           ))}
         </Grid>
       </motion.div>
-    </Container>
+    </Box>
   );
 }

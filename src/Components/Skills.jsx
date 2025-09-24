@@ -39,80 +39,112 @@ const skills = [
 
 export default function Skills() {
   return (
-    <Container id="Skills" sx={{ py: 12 }}>
+    <Box
+      id="Skills"
+      sx={{
+        width: "100%",
+        minHeight: "100vh",
+        bgcolor: "linear-gradient(135deg, #232526 0%, #414345 100%)",
+        py: { xs: 6, md: 10 },
+        px: { xs: 1, sm: 2, md: 0 },
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1 }}
+        style={{ width: "100%" }}
       >
         <Typography
           variant="h3"
           align="center"
           sx={{
             fontFamily: "serif",
-            mb: 10,
-            color: "whitesmoke",
-            fontWeight: "bold",
+            mb: 4,
             letterSpacing: 2,
+            color: "white",
+            textShadow: "0 4px 24px #000a",
+            fontWeight: 700,
+            textTransform: "uppercase",
           }}
         >
-          MY SKILLS
+          My Skills
         </Typography>
 
-        <Grid container spacing={5} justifyContent="center">
+        <Grid
+          container
+          spacing={{ xs: 2, sm: 3, md: 4 }}
+          justifyContent="center"
+          alignItems="stretch"
+        >
           {skills.map((skill, index) => {
             const SkillContent = (
               <motion.div
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0px 12px 20px rgba(255, 255, 255, 0.1)",
-                }}
-                transition={{ type: "spring", stiffness: 200 }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: index * 0.1 }}
+                whileHover={{ scale: 1.06, boxShadow: "0 8px 32px #00e6d855" }}
+                whileTap={{ scale: 0.98 }}
+                style={{ height: "100%" }}
               >
                 <Box
                   sx={{
-                    bgcolor: "#2c2c2c",
-                    borderRadius: 4,
-                    p: 4,
+                    bgcolor: "rgba(44,44,44,0.85)",
+                    borderRadius: 5,
+                    p: { xs: 3, sm: 4 },
                     height: "100%",
                     textAlign: "center",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
-                    transition: "all 0.3s ease-in-out",
-                    minHeight: 220,
+                    transition: "all 0.3s",
+                    minHeight: 200,
+                    boxShadow: "0 4px 32px #0004",
+                    border: "1.5px solid rgba(255,255,255,0.08)",
+                    backdropFilter: "blur(6px)",
+                    "&:hover": {
+                      boxShadow: "0 12px 32px #00e6d855",
+                    },
                   }}
                 >
                   <Box
                     sx={{
                       width: "100%",
-                      height: 120,
+                      height: 100,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      mb: 3,
+                      mb: 2,
                     }}
                   >
                     <img
                       src={skill.image}
                       alt={skill.name}
                       style={{
-                        maxWidth: "100%",
+                        maxWidth: "80%",
                         maxHeight: "100%",
                         objectFit: "contain",
                         borderRadius: 12,
+                        boxShadow: "0 2px 12px #0007",
+                        background: "#fff1",
+                        padding: 8,
                       }}
                     />
                   </Box>
                   <Typography
                     variant="h6"
                     sx={{
-                      color: "#fff",
+                      color: "#00e6d8",
                       fontFamily: "monospace",
-                      fontWeight: 600,
-                      fontSize: "1.1rem",
+                      fontWeight: 700,
+                      fontSize: { xs: 16, md: 18 },
+                      letterSpacing: 1,
                     }}
                   >
                     {skill.name}
@@ -128,7 +160,11 @@ export default function Skills() {
                     href={skill.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ textDecoration: "none" }}
+                    style={{
+                      textDecoration: "none",
+                      display: "block",
+                      height: "100%",
+                    }}
                   >
                     {SkillContent}
                   </a>
@@ -140,6 +176,6 @@ export default function Skills() {
           })}
         </Grid>
       </motion.div>
-    </Container>
+    </Box>
   );
 }
